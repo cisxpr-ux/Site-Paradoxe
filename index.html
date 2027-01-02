@@ -81,7 +81,7 @@ section[id]{scroll-margin-top:var(--bandeau)}
 .mot.dit .change em.g{transform:translateX(-.16em) rotate(-7deg);opacity:0}
 .mot.dit .change em.d{transform:translateX(.16em) rotate(7deg);opacity:0}
 .mot.dit em.neuf{opacity:1;transform:none}
-/* Sa bibliothèque : des livres reliés en toile, titrés à la feuille d'or, sur une planche. Le livre tiré se lève */
+/* Sa bibliothèque : des livres reliés en toile, titrés à la feuille d'or, sur une planche. Le livre tiré vient vers nous, sans quitter la planche */
 .bibliotheque{background:var(--papier);display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(40px,3.6vw,60px) var(--bord) clamp(150px,13vw,200px)}
 .rayons{margin-top:24px;background:#e6d3ae;color:var(--encre)}
 .rayons i{background:var(--encre)}.rayons button[aria-pressed=true]{color:var(--lait)}
@@ -92,16 +92,16 @@ section[id]{scroll-margin-top:var(--bandeau)}
 .lue__gestes{display:flex;gap:26px;font-weight:600}
 .lue__gestes a{padding-bottom:3px;border-bottom:2px solid var(--or)}
 .etagere{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:3px;width:100%;max-width:1240px;height:clamp(290px,27vw,380px);padding:36px 18px 14px}
-/* la planche : une feuille d'or, au bord cassé comme le reste du site */
-.etagere:after{content:"";position:absolute;right:0;bottom:0;left:0;height:14px;background:url(i/or.webp) 50%/420px;clip-path:polygon(0 22%,7% 8%,16% 26%,27% 4%,39% 20%,52% 6%,63% 24%,75% 2%,86% 22%,94% 6%,100% 20%,99.4% 84%,90% 100%,78% 78%,66% 98%,54% 80%,42% 100%,30% 82%,18% 100%,8% 80%,.6% 96%)}
-.tranche-livre{position:relative;flex:0 1 calc(56px*var(--epais));min-width:0;height:var(--haut);border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#0003,#fff3 22%,#fff0 46%,#0003),url(i/toile.webp) 0/120px,var(--toile);background-blend-mode:normal,soft-light,normal;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+/* la planche : une feuille d'or, droite dessus pour que chaque livre pose à plat, cassée dessous comme le reste du site */
+.etagere:after{content:"";position:absolute;right:0;bottom:0;left:0;height:14px;background:url(i/or.webp) 50%/420px;clip-path:polygon(0 0,100% 0,99.4% 74%,90% 100%,78% 70%,66% 96%,54% 72%,42% 100%,30% 74%,18% 100%,8% 72%,.6% 92%)}
+.tranche-livre{position:relative;flex:0 1 calc(56px*var(--epais));min-width:0;height:var(--haut);border-radius:5px 5px 0 0;transform-origin:50% 100%;background:linear-gradient(90deg,#0003,#fff3 22%,#fff0 46%,#0003),url(i/toile.webp) 0/120px,var(--toile);background-blend-mode:normal,soft-light,normal;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .tranche-livre:before,.tranche-livre:after{content:"";position:absolute;right:0;left:0;height:9px;border:solid #e7bd6d;border-width:2px 0}
 .tranche-livre:before{top:18px}.tranche-livre:after{bottom:18px}
 .tranche-livre span{position:absolute;inset:38px 0;display:grid;place-items:center;writing-mode:vertical-rl;text-orientation:sideways;font:400 clamp(17px,1.5vw,23px)/1 "Bebas Neue",sans-serif;letter-spacing:.06em;white-space:nowrap;color:#f0cd86}
-/* le rayon choisi garde son or ; le livre tiré se lève ; les autres restent sur la planche, leur or éteint */
+/* le rayon choisi garde son or ; le livre tiré grandit depuis sa base ; les autres restent sur la planche, leur or éteint */
 .tranche-livre span,.tranche-livre:before,.tranche-livre:after{transition:opacity .4s}
 .tranche-livre.range span,.tranche-livre.range:before,.tranche-livre.range:after{opacity:.34}
-.tranche-livre[aria-pressed=true]{transform:translateY(-26px)}
+.tranche-livre[aria-pressed=true]{z-index:1;transform:scale(1.1)}
 @media(max-width:820px){
 .rayons{display:flex;width:100%}.rayons button{flex:1 1 auto;min-width:0;padding:0 5px;font-size:clamp(12.5px,3.6vw,15px);white-space:nowrap}
 .lue{height:230px}
